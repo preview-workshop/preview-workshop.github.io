@@ -1,0 +1,23 @@
+# Site-wide settings. Workshop content is in _data/<edition>/.
+title: PREVIEW
+url: https://preview-workshop.github.io
+baseurl: ""
+lang: en
+
+# The edition shown at the root of the site. Must match a folder in _data/.
+edition: "2027"
+
+theme: null   # the site has its own layouts; this stops GitHub Pages from adding a default theme
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - mockup/
+  - "PREVIEW-sito-*.zip"
+  - PROJECT_RULES.md
+  - README.md
+  - CREDITS.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

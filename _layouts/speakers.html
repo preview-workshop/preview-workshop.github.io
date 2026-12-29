@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{%- include edition.html -%}
+{% include page-header.html %}
+<div class="wrap spk">
+<div class="strip" role="tablist" aria-label="Invited speakers">
+{% for s in data.speakers %}<button type="button" role="tab" id="tab-{{ s.id }}" aria-controls="{{ s.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{% include portrait.html photo=s.photo folder="speakers" %}<span class="nm">{{ s.name | escape }}</span><span class="af">{{ s.affiliation | escape }}</span></button>
+{% endfor %}</div>
+{% for s in data.speakers %}
+{%- assign slot = data.program.sessions | where: "speaker", s.id | first -%}
+{%- assign bio = s.bio | slice: 0 -%}{%- assign abstract = s.abstract | slice: 0 -%}
+<section class="pn grid" role="tabpanel" id="{{ s.id }}" aria-labelledby="tab-{{ s.id }}" tabindex="0">
+<div class="wh"><h2>{{ s.name | escape }}</h2><p class="af">{{ s.affiliation | escape }}</p><div class="bi{% if bio == '[' %} tb{% endif %}">{{ s.bio | markdownify }}</div></div>
+<div class="tk"><p class="lb">Invited talk</p><h3>{{ s.talk | escape }}</h3><div{% if abstract == "[" %} class="tb"{% endif %}>{{ s.abstract | markdownify }}</div>{% if slot %}<p class="wn"><a href="{{ root }}/program/#{{ s.id }}">{{ slot.time }} in the program</a></p>{% endif %}</div>
+</section>
+{% endfor %}
+</div>

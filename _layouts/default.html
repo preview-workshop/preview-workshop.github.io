@@ -1,0 +1,17 @@
+{%- include edition.html -%}
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+<div class="site{% if page.layout != 'home' %} inner{% endif %}" id="top">
+<a class="skip" href="#main">Skip to content</a>
+{% include header.html %}
+<main id="main" tabindex="-1">
+{{ content }}
+</main>
+{% include footer.html %}
+</div>
+</body>
+</html>

@@ -1,0 +1,2 @@
+{%- comment -%} Portrait, or a neutral silhouette when no photo is set. Parameters: photo, folder. The name is always next to it, so alt is empty. {%- endcomment -%}
+<span class="por">{% if include.photo and include.photo != "" %}<img src="{{ '/assets/img/' | append: include.folder | append: '/' | append: edition | append: '/' | append: include.photo | relative_url }}" alt="" loading="lazy">{% endif %}</span>

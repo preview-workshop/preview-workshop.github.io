@@ -1,0 +1,36 @@
+{%- assign title = info.title | default: page.title -%}
+{%- if page.layout != "home" %}{% assign title = title | append: ", " | append: data.workshop.name %}{% endif -%}
+{%- if page.edition %}{% assign title = title | append: " " | append: edition %}{% endif -%}
+{%- assign description = info.description | default: data.pages.home.description -%}
+{%- assign version = site.time | date: "%s" -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title | escape }}</title>
+<meta name="description" content="{{ description | escape }}">
+{% if page.url != "/404.html" %}<link rel="canonical" href="{{ page.url | absolute_url }}">{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ data.workshop.name }}, {{ data.workshop.event }}">
+<meta property="og:title" content="{{ title | escape }}">
+<meta property="og:description" content="{{ description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/img/social-card.jpg' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ data.workshop.name }}: {{ data.workshop.full_name }}. {{ data.workshop.event }}, {{ data.workshop.city }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B2A4A">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
+<link rel="icon" href="{{ '/assets/logo/icon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/assets/logo/apple-touch-icon.png' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/ibm-plex-sans-latin-300-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/ibm-plex-sans-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/base.css' | relative_url }}?v={{ version }}">
+{% if page.layout == "home" -%}
+<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ version }}">
+<link rel="stylesheet" href="{{ '/assets/css/earth-in-motion.css' | relative_url }}?v={{ version }}">
+{%- else -%}
+<link rel="stylesheet" href="{{ '/assets/css/pages.css' | relative_url }}?v={{ version }}">
+{%- endif %}
+<noscript><style>.head .wrap{height:auto!important}.nav{display:flex!important;flex-wrap:wrap}.site .menu,.motion .tabs,.motion .ctl{display:none!important}</style></noscript>
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ version }}" defer></script>
+{% if page.layout == "home" %}<script src="{{ '/assets/js/earth-in-motion.js' | relative_url }}?v={{ version }}" defer></script>{% endif %}

@@ -1,0 +1,4 @@
+<div class="ph p-{{ page.layout }}">
+{% include satellite.html image=info.image sizes="(max-width: 760px) max(100vw, 757px), max(100vw, 1185px)" %}
+<div class="wrap"><h1>{{ info.heading | default: info.title }}</h1><p class="cap"><span>{{ info.image.caption }}</span></p></div>
+</div>

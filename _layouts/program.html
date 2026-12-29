@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{%- include edition.html -%}
+{%- assign program = data.program -%}
+{% include page-header.html %}
+<div class="wrap pg">
+<dl class="fa">
+<div><dt>Date</dt><dd>{{ program.date.known }}{% if program.date.missing != "" %} <span class="tb">{{ program.date.missing }}</span>{% endif %}</dd></div>
+<div><dt>Place</dt><dd>{{ program.place.known }}{% if program.place.missing != "" %} <span class="tb">{{ program.place.missing }}</span>{% endif %}</dd></div>
+<div><dt>Hours</dt><dd>{{ program.hours.known }}{% if program.hours.missing != "" %} <span class="tb">{{ program.hours.missing }}</span>{% endif %}</dd></div>
+</dl>
+<ol class="day">
+{% for s in program.sessions %}
+{%- case s.type -%}
+{%- when "invited" -%}
+{%- assign who = data.speakers | where: "id", s.speaker | first -%}
+<li class="inv" id="{{ s.speaker }}"><p class="tm">{{ s.time }}</p><p class="ty">Invited talk</p><div class="wt"><h2>{{ who.talk | escape }}</h2><p><a href="{{ root }}/speakers/#{{ who.id }}">{{ who.name | escape }}</a>, {{ who.affiliation | escape }}</p></div></li>
+{%- when "papers" -%}
+<li class="pap"><p class="tm">{{ s.time }}</p><p class="ty">Contributed papers</p><div class="wt"><h2>{{ s.title | escape }}</h2><ol>
+{% for p in s.papers %}<li><span>{{ p.time }}</span><b>{{ p.title | escape }}</b><i>{{ p.authors | escape }}</i></li>
+{% endfor %}</ol></div></li>
+{%- when "posters" -%}
+<li class="pos"><p class="tm">{{ s.time }}</p><p class="ty">Poster session</p><div class="wt"><h2>{{ s.title | escape }}</h2><p>{{ s.text | escape }}</p></div></li>
+{%- when "discussion" -%}
+<li class="dis"><p class="tm">{{ s.time }}</p><p class="ty">Discussion</p><div class="wt"><h2>{{ s.title | escape }}</h2><p>{{ s.text | escape }}</p></div></li>
+{%- endcase %}
+{% endfor %}</ol>
+<p class="nt">{{ program.note }}</p>
+</div>

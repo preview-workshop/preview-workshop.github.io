@@ -1,0 +1,35 @@
+{%- assign motion = data.motion -%}
+{%- assign first = motion.landscapes | first -%}
+{%- assign latest = first.observations | last -%}
+{%- assign folder = '/assets/img/motion/' | relative_url -%}
+<section class="motion" id="motion" data-folder="{{ folder }}" aria-labelledby="motion-title">
+<div class="wrap bar"><h2 id="motion-title">Earth in Motion</h2><div class="tabs" role="group" aria-label="Choose a landscape">
+{% for l in motion.landscapes %}<button type="button" data-landscape="{{ l.id }}" data-place="{{ l.place | escape }}" data-text="{{ l.text | escape }}" data-origin="{{ l.futures_origin | escape }}" data-north="{{ l.north }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ l.tab }}</button>
+{% endfor %}</div></div>
+<div class="scene">
+{% for l in motion.landscapes %}
+{%- for o in l.observations %}<img data-landscape="{{ l.id }}" data-image="{{ o.image }}" data-index="{{ forloop.index0 }}" alt="{{ l.alt }}, {{ o.label }}" aria-hidden="true">
+{% endfor -%}
+{%- for f in l.futures %}<img data-landscape="{{ l.id }}" data-image="{{ f.image }}" data-index="{{ l.observations | size | plus: forloop.index0 }}" alt="{{ l.alt }}. Illustrative scenario: {{ f.label }}" aria-hidden="true">
+{% endfor -%}
+{% endfor %}
+<noscript><img class="on" src="{{ folder }}w-{{ latest.image }}.webp" alt="{{ first.alt }}, {{ latest.label }}"></noscript>
+<canvas aria-hidden="true"></canvas>
+<div class="north" role="img" aria-label="Arrow pointing north"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 25V3M6.5 10L13 2.5L19.5 10" fill="none" stroke="#fff" stroke-width="2"/></svg>N</div>
+<div class="lab"><div class="wrap"><p class="yr">{{ latest.label }}</p><p class="src">Observed. {{ latest.source }}</p></div></div>
+<p class="sim">{{ motion.future_label }}</p>
+</div>
+<p class="vh" role="status"></p>
+<div class="wrap"><div class="grid ctl"><p class="said"><b>{{ first.place }}</b><span>{{ first.text }}</span></p>
+{% for l in motion.landscapes %}
+<div class="sc{% if forloop.first %} on{% endif %}" data-landscape="{{ l.id }}"><div class="time" role="group" aria-label="{{ l.place }}: observations and illustrative futures">
+<svg class="h" viewBox="0 0 900 124" preserveAspectRatio="none" aria-hidden="true"><path d="M38 62H96" stroke="#fff" stroke-width="1.5" opacity=".55" fill="none"/><path d="M96 62H600" stroke="#fff" stroke-width="3" fill="none"/><path class="f" d="M600 62C660 62 660 15 720 15"/><path class="f" d="M600 62C660 62 660 62 720 62"/><path class="f" d="M600 62C660 62 660 109 720 109"/></svg>
+<svg class="v" viewBox="0 0 350 158" preserveAspectRatio="none" aria-hidden="true"><path d="M38 40H74" stroke="#fff" stroke-width="1.5" opacity=".55" fill="none"/><path d="M74 40H322" stroke="#fff" stroke-width="3" fill="none"/><path class="f" d="M322 40C322 76 54 62 54 100"/><path class="f" d="M322 40C322 76 176 62 176 100"/><path class="f" d="M322 40C322 76 298 62 298 100"/></svg>
+<button type="button" class="pp" aria-label="Play the sequence"><span><svg class="pl" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 .8L11.2 6L2.5 11.2Z"/></svg><svg class="pa" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1H4.8V11H2ZM7.2 1H10V11H7.2Z"/></svg></span></button>
+{% for o in l.observations %}<button type="button" class="ob" data-map="{{ l.map | default: o.image }}" data-label="{{ o.label }}" data-source="Observed. {{ o.source }}" style="--x:{{ o.position | times: 0.56 | plus: 10.67 }}%;--mx:{{ o.position | times: 0.7086 | plus: 21.14 }}%" aria-pressed="false"><i></i><b>{{ o.label }}</b></button>
+{% endfor -%}
+{%- for f in l.futures %}<button type="button" class="fu f{{ forloop.index }}" data-map="{{ l.map | default: f.image }}" data-label="{{ f.label }}" data-source="{{ f.text }}" aria-pressed="false"><i></i><b><span class="vh">Illustrative scenario: </span>{{ f.label }}</b></button>
+{% endfor %}<i class="hd" aria-hidden="true"></i></div></div>
+{% endfor %}</div>
+<p class="ground">{{ motion.note }} <span class="origin">{{ first.futures_origin }}</span></p></div>
+</section>

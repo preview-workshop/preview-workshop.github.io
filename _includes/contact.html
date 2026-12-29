@@ -1,0 +1,3 @@
+{%- if data.workshop.contact_email and data.workshop.contact_email != "" -%}
+<a href="mailto:{{ data.workshop.contact_email }}">{{ data.workshop.contact_email }}</a>
+{%- else -%}{{ include.placeholder }}{%- endif -%}

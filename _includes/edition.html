@@ -1,0 +1,11 @@
+{%- comment -%}
+Selects the content of the page's edition. Pages without "edition" show the current one (_config.yml).
+Sets: edition, data (content of _data/<edition>/), root (address prefix of the edition), info (this page's entry in pages.yml).
+{%- endcomment -%}
+{%- assign edition = page.edition | default: site.edition | append: "" -%}
+{%- assign data = site.data[edition] -%}
+{%- assign root = "" -%}
+{%- if page.edition %}{% assign root = "/" | append: edition %}{% endif -%}
+{%- assign root = root | relative_url -%}
+{%- if root == "/" %}{% assign root = "" %}{% endif -%}
+{%- assign info = data.pages[page.layout] -%}

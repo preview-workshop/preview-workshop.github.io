@@ -1,0 +1,105 @@
+/* Earth in Motion: scene, labels and branching timeline. Behavior is in js/earth-in-motion.js. */
+
+.motion { background: var(--ink); color: #fff; }
+.site .motion h2 { font-size: 46px; white-space: nowrap; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 40px; height: 84px; }
+.tabs { display: flex; gap: 36px; }
+.site .tabs button { position: relative; padding: 10px 0; font-size: 19px; color: #C6D3DF; }
+.site .tabs button:hover, .site .tabs [aria-pressed=true] { color: #fff; }
+.site .tabs button::after { content: ""; position: absolute; left: 0; bottom: 4px; height: 3px; width: 100%; background: transparent; }
+.site .tabs [aria-pressed=true]::after { background: var(--aqua); }
+
+/* Scene: stacked images, with a canvas that blends two of them during a transition */
+.scene {
+  --edge: max(80px, calc(50cqw - 720px));
+  position: relative;
+  overflow: hidden;
+  height: clamp(260px, min(max(34cqw, 400px), 100vh - 266px), 600px);
+  height: clamp(260px, min(max(34cqw, 400px), 100svh - 266px), 600px);
+  background: #071d34;
+}
+.scene img, .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scene img { opacity: 0; }
+.scene img.on { opacity: 1; }
+.scene.swap img { transition: opacity .7s ease; }
+.lab { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; text-shadow: 0 0 2px rgba(7,29,52,.55), 0 0 26px rgba(7,29,52,.85), 0 0 60px rgba(7,29,52,.6); }
+.site .lab .yr { margin-left: -5px; font-weight: 300; font-size: 96px; line-height: .95; letter-spacing: -.035em; transition: opacity .35s; }
+.site .lab .yr.long { margin-left: -3px; font-size: 52px; line-height: 1.05; letter-spacing: -.02em; }
+.mid .yr { opacity: .55; }
+.site .lab .src { display: table; margin: 12px 0 0 calc(var(--edge) * -1); padding: 9px 20px 7px var(--edge); background: var(--ink); font-size: 16px; line-height: 1.45; font-weight: 500; text-shadow: none; }
+.site .sim { position: absolute; right: 0; bottom: 0; padding: 10px var(--edge) 8px 20px; background: var(--ink); color: var(--aqua); font-weight: 500; font-size: 16px; visibility: hidden; }
+.site .future .sim { visibility: visible; }
+.future .lab .src { color: var(--aqua); }
+.north { position: absolute; right: 0; top: 0; width: 52px; padding: 10px 0 6px; background: var(--ink); line-height: 1.2; display: flex; flex-direction: column; align-items: center; font-size: 14px; font-weight: 500; }
+.north svg { width: 22px; height: 22px; margin-bottom: 3px; overflow: visible; transform: rotate(var(--north, 0deg)); }
+
+/* Timeline: observations on a line, three futures branching from the last one */
+.ctl { align-items: center; padding-top: 14px; }
+.said { grid-column: 1/5; font-size: 16px; line-height: 1.45; }
+.said b { display: block; font-weight: 500; }
+.said span { color: #C6D3DF; }
+.sc { grid-column: 5/13; display: none; }
+.sc.on { display: block; }
+.time { position: relative; height: 124px; }
+.time > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.time > svg.v { display: none; }
+.time path { vector-effect: non-scaling-stroke; }
+.time .f { stroke: var(--aqua); stroke-width: 2; opacity: .6; fill: none; }
+.time .f.on { stroke-width: 4; opacity: 1; }
+.site .time button { position: absolute; left: var(--x); top: 50%; transform: translate(-50%, -50%); min-width: 44px; height: 44px; font-size: 16px; white-space: nowrap; }
+.time button i { display: block; width: 12px; height: 12px; margin: 0 auto; border-radius: 50%; background: #fff; }
+.time button b { position: absolute; left: 50%; top: 36px; transform: translateX(-50%); font-weight: 400; }
+.site .time .fu { left: 80%; transform: translateY(-50%); display: flex; align-items: center; gap: 12px; min-width: 0; height: 36px; }
+.site .time .f1 { top: 12.1%; --mx: 15.43%; }
+.site .time .f2 { top: 50%; --mx: 50.29%; }
+.site .time .f3 { top: 87.9%; --mx: 85.14%; }
+.time .fu i { margin: 0; background: var(--aqua); }
+.time .fu b { position: static; transform: none; color: var(--aqua); }
+.time button.on i { width: 22px; height: 22px; background: var(--ink); border: 6px solid var(--aqua); }
+.time button.on b { font-weight: 600; }
+.site .time .pp { left: 2.22%; width: 44px; display: grid; place-items: center; }
+.time .pp span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #fff; transition: background .2s; }
+.time .pp svg { display: block; width: 12px; height: 12px; fill: #fff; }
+.time .pp:hover span { background: #fff; }
+.time .pp:hover svg { fill: var(--ink); }
+.time .pp .pa, .playing .pp .pl { display: none; }
+.playing .pp .pa { display: block; }
+.time .hd { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 6px solid var(--aqua); background: var(--ink); visibility: hidden; pointer-events: none; }
+.moving .hd { visibility: visible; }
+.site .ground { padding-top: 4px; padding-bottom: 20px; font-size: 14px; line-height: 1.45; color: #C6D3DF; text-wrap: pretty; }
+
+@container (max-width: 1100px) {
+  .site .motion h2 { font-size: 36px; }
+  .tabs { gap: 24px; }
+  .scene { --edge: 40px; }
+  .sc { margin-right: 36px; }
+}
+@container (max-width: 760px) {
+  .bar { display: block; height: auto; padding-top: 36px; }
+  .site .motion h2 { font-size: 38px; }
+  .tabs { padding: 8px 0 6px; }
+  .site .tabs button { font-size: 17px; min-height: 44px; }
+
+  .scene { --edge: 20px; height: 336px; }
+  .site .lab .yr { font-size: 76px; margin-left: -4px; }
+  .site .lab .yr.long { font-size: 40px; margin-left: -1px; }
+  .site .lab .src { font-size: 14px; margin-top: 6px; padding-top: 7px; padding-bottom: 5px; }
+  .site .sim { inset: 0 auto auto 0; padding: 7px 14px 6px 20px; font-size: 14px; }
+  .north { width: 40px; padding: 7px 0 4px; font-size: 13px; }
+  .north svg { width: 18px; height: 18px; transform: none; }
+
+  .ctl { display: flex; flex-direction: column-reverse; align-items: stretch; padding-top: 0; }
+  .site .said { padding-top: 12px; }
+  .sc { margin-right: 0; }
+  .time { height: 158px; }
+  .time > svg.h { display: none; }
+  .time > svg.v { display: block; }
+  .site .time button { left: var(--mx); top: 40px; font-size: 15px; }
+  .time button b { top: -8px; }
+  .site .time .pp { left: 22px; }
+  .site .time .fu { display: block; left: var(--mx); top: 100px; width: 108px; height: 44px; transform: translate(-50%, -50%); }
+  .time .fu i { margin: 0 auto; }
+  .site .time .fu b { position: absolute; top: 36px; left: 0; width: 100%; white-space: normal; line-height: 1.2; text-align: center; }
+  .site .time .fu.on b { top: 40px; }
+  .site .ground { padding-top: 10px; padding-bottom: 28px; }
+}

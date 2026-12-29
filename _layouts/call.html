@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{%- include edition.html -%}
+{%- assign call = data.call -%}
+{% include page-header.html %}
+<div class="wrap grid cf">
+<aside class="sd" aria-label="Dates and submission">
+<section id="dates"><h2>Important dates</h2><dl class="dt">
+{% for d in data.dates %}<div><dt>{{ d.label }}</dt><dd>{% if d.date and d.date != "" %}{{ d.date }}{% else %}To be announced{% endif %}</dd></div>
+{% endfor %}</dl></section>
+<section class="sb" id="platform"><h2>Submission platform</h2><div class="pf">{{ call.platform | markdownify }}</div><p>{{ call.platform_note }} Questions: {% include contact.html placeholder="[contact address]" %}.</p></section>
+</aside>
+<div class="mn">
+<section id="scope"><h2 class="vh">Scope</h2><p class="ld">{{ call.lead }}</p>
+<p class="tx">{{ call.text }}</p>
+<dl class="obj">{% for a in call.aims %}<div><dt>{{ a.title }}</dt><dd>{{ a.text }}</dd></div>{% endfor %}</dl></section>
+<section id="topics"><h2>Topics of interest</h2><ul class="tp">
+{% for t in call.topics %}<li>{{ t }}</li>
+{% endfor %}</ul><p class="nt">{{ call.topics_note }}</p></section>
+</div></div>
+<section class="gl" id="guidelines"><div class="wrap"><h2>Submission guidelines</h2><dl class="gd">
+{% for g in call.guidelines %}<div><dt>{{ g.title }}</dt><dd>{{ g.text | markdownify }}</dd></div>
+{% endfor %}</dl></div></section>

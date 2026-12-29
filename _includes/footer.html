@@ -1,0 +1,15 @@
+<footer class="end"><div class="wrap grid">
+<div class="who">
+<a class="logo" href="{{ root }}/"><img src="{{ '/assets/logo/logo-on-dark.svg' | relative_url }}" width="200" height="200" alt="PREVIEW, home" loading="lazy"></a>
+<div class="id">
+<p class="nm">{{ data.workshop.full_name | escape }}</p>
+<p>{{ data.workshop.event }}</p>
+<p>{{ data.workshop.city }}</p>
+<p class="ct">{% include contact.html placeholder="[Contact email]" %}</p>
+</div>
+</div>
+<div class="col"><h2>Workshop</h2><nav aria-label="Footer">
+{% include nav-links.html %}
+</nav></div>
+<p class="cap">{{ data.workshop.image_credit }}</p>
+</div></footer>

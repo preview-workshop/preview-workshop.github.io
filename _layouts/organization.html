@@ -1,0 +1,13 @@
+---
+layout: default
+---
+{%- include edition.html -%}
+{% include page-header.html %}
+<section class="wrap grid oc" id="organizing-committee"><h2>Organizing Committee</h2><ul class="crew">
+{% for p in data.organizers %}
+{%- assign mark = p.website | slice: 0 -%}
+<li>{% include portrait.html photo=p.photo folder="organizers" %}<div><h3>{{ p.name | escape }}</h3><p>{{ p.affiliation | escape }}</p>{% if mark == "[" %}<p class="web">{{ p.website }}</p>{% elsif p.website and p.website != "" %}<p class="web"><a href="{{ p.website }}" aria-label="Website of {{ p.name | escape }}">Website</a></p>{% endif %}</div></li>
+{% endfor %}</ul></section>
+<section class="tc" id="technical-program-committee"><div class="wrap grid"><h2>Technical Program Committee</h2><ul class="tpc">
+{% for p in data.committee %}<li><b>{{ p.name | escape }}</b><span>{{ p.affiliation | escape }}</span></li>
+{% endfor %}</ul></div></section>

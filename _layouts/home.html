@@ -1,0 +1,42 @@
+---
+layout: default
+---
+{%- include edition.html -%}
+{%- assign home = data.home -%}
+<section class="hero">
+{% include satellite.html image=info.image sizes="(max-width: 760px) max(100vw, 423px), max(100vw, 1057px)" %}
+<div class="wrap">
+<h1>{% for line in data.workshop.title_lines %}<span>{{ line }}</span> {% endfor %}</h1>
+<p class="sub">{{ data.workshop.summary }}</p>
+<div class="act"><a class="btn" href="{{ root }}/call-for-papers/">Call for papers</a><a href="#about">About the workshop</a></div>
+<p class="cap">{{ info.image.caption }}</p>
+</div>
+</section>
+
+<section class="intro wrap" id="about">
+<h2 class="vh">About the workshop</h2>
+<div class="grid"><p class="lead">{{ home.lead }}</p><div class="body"><p>{{ home.about }}</p></div></div>
+<div class="grid aims">
+{% for a in home.aims %}<div><h3>{{ a.title }}</h3><p>{{ a.text }}</p></div>
+{% endfor %}</div>
+</section>
+
+<section class="speakers wrap" id="speakers">
+<div class="grid sec"><h2>Invited speakers</h2><p>{{ home.speakers_note }}</p><a class="more" href="{{ root }}/speakers/">All speakers</a></div>
+<ul class="people">
+{% for s in data.speakers %}<li>{% include portrait.html photo=s.photo folder="speakers" %}<h3>{{ s.name | escape }}</h3><p>{{ s.affiliation | escape }}</p></li>
+{% endfor %}</ul>
+</section>
+
+{% include earth-in-motion.html %}
+
+<section class="cfp" id="cfp">
+<figure>{% include satellite.html image=home.call.image sizes="(max-width: 760px) 100vw, max(42vw, 480px)" lazy=true %}</figure>
+<div class="in"><h2>Call for papers</h2><p>{{ home.call.text }}</p>
+<dl class="dates">
+{% for d in data.dates %}<dt>{{ d.label }}</dt><dd>{% if d.date and d.date != "" %}{{ d.date }}{% else %}To be announced{% endif %}</dd>
+{% endfor %}</dl>
+<a class="btn dark" href="{{ root }}/call-for-papers/">Read the full call</a><p class="cap">{{ home.call.image.caption }}</p></div>
+</section>
+
+<section class="prog wrap grid" id="program"><h2>Program</h2><div><p>{{ home.program.text }}</p><p>{{ home.program.note }}</p><a class="more" href="{{ root }}/program/">See the program</a></div></section>

@@ -1,0 +1,66 @@
+# Earth in Motion (homepage). Each landscape has dated satellite observations and three illustrative futures.
+#   image      assets/img/motion/w-<image>.webp (wide, 2016x700) and m-<image>.webp (mobile, 800x800)
+#   position   place of an observation along the timeline, 0 to 100, proportional to its date
+#   map        assets/img/motion/maps/: tells when each pixel changes during a transition.
+#              Default: a map named like the image at the end of the step. "map" sets one map for the whole landscape.
+#   north      rotation of the north arrow on wide screens, in degrees
+# Futures are illustrations. Never describe them as forecasts or model output.
+future_label: Illustrative scenario, not a forecast
+note: >-
+  Dated scenes are satellite observations; the transitions between them are interpolated.
+  Future scenarios are illustrative and are not model output:
+
+landscapes:
+
+  - id: glacier
+    tab: Cryosphere
+    place: "Columbia Glacier, Alaska"
+    text: "A tidewater glacier withdraws up its own fjord."
+    futures_origin: these were drawn by hand on the 2026 image.
+    alt: Columbia Glacier and its fjord seen from above
+    north: 69
+    observations:
+      - {label: "1986", position: 0, image: glacier-1986, source: "Landsat 5, 28 July 1986"}
+      - {label: "2002", position: 40.02, image: glacier-2002, source: "Landsat 7, 1 August 2002"}
+      - {label: "2010", position: 60.32, image: glacier-2010, source: "Landsat 5, 16 September 2010"}
+      - {label: "2018", position: 80.32, image: glacier-2018, source: "Sentinel-2, 9 September 2018"}
+      - {label: "2026", position: 100, image: glacier-2026, source: "Sentinel-2, 29 July 2026"}
+    futures:
+      - {label: "Slower retreat", image: glacier-f1, text: "The front holds near the bend in the valley."}
+      - {label: "Continued retreat", image: glacier-f2, text: "The front withdraws further up the valley."}
+      - {label: "Faster retreat", image: glacier-f3, text: "Open water reaches the upper valley."}
+
+  - id: delta
+    tab: Coast
+    place: "Yellow River Delta, China"
+    text: "The river builds a new lobe wherever its mouth moves, and the abandoned one wears away."
+    futures_origin: these were made by reshaping the 2026 image.
+    alt: The Yellow River Delta seen from above
+    north: 0
+    observations:
+      - {label: "1988", position: 0, image: delta-1988, source: "Landsat 5, 26 June 1988"}
+      - {label: "1995", position: 19.06, image: delta-1995, source: "Landsat 5, 18 September 1995"}
+      - {label: "2005", position: 45.63, image: delta-2005, source: "Landsat 5, 15 October 2005"}
+      - {label: "2026", position: 100, image: delta-2026, source: "Sentinel-2, 30 May 2026"}
+    futures:
+      - {label: "Growth to the north", image: delta-f1, text: "The present mouth keeps advancing."}
+      - {label: "A new eastern lobe", image: delta-f2, text: "The river breaks through to the east."}
+      - {label: "Net erosion", image: delta-f3, text: "Less sediment arrives and the coast retreats."}
+
+  - id: fields
+    tab: Vegetation
+    place: "The Palouse, Washington State"
+    text: "Winter wheat greens, ripens and is cut. Each spring the pattern of fields is different."
+    futures_origin: these are real images of three earlier springs, used as stand-ins.
+    alt: Farmland of the Palouse seen from above
+    north: 0
+    map: fields
+    observations:
+      - {label: "May", position: 0, image: fields-0503, source: "Sentinel-2, 3 May 2026"}
+      - {label: "June", position: 30.29, image: fields-0622, source: "Sentinel-2, 22 June 2026"}
+      - {label: "July", position: 51.48, image: fields-0727, source: "Sentinel-2, 27 July 2026"}
+      - {label: "October", position: 100, image: fields-1015, source: "Sentinel-2, 15 October 2026"}
+    futures:
+      - {label: "A spring like 2024", image: fields-f1, text: "The field pattern of 10 May 2024, reused as one possible May 2027."}
+      - {label: "A spring like 2025", image: fields-f2, text: "The field pattern of 30 May 2025, reused as one possible May 2027."}
+      - {label: "A spring like 2026", image: fields-0503, text: "The field pattern of 3 May 2026, reused as one possible May 2027."}

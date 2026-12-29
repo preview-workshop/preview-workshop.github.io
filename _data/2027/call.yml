@@ -1,0 +1,41 @@
+# Call for papers page. Text in [square brackets] is a placeholder.
+# Guidelines and platform accept Markdown links: [CVPR author kit](https://...)
+lead: PREVIEW advances probabilistic forecasting of future satellite imagery and spatially resolved environmental variables.
+text: We invite contributions on forecasting how Earth’s surface evolves, from methods in visual forecasting, generative modeling, and world models to scientifically grounded Earth system applications.
+aims:
+  - title: Learning dynamics
+    text: from sparse, multimodal observations.
+  - title: Quantifying uncertainty
+    text: and multiple plausible futures.
+  - title: Testing generalization
+    text: across regions, seasons, sensors, and environmental regimes.
+
+topics:
+  - Spatiotemporal forecasting of Earth surface dynamics
+  - Geospatial world models
+  - Prediction of future satellite imagery and environmental states
+  - Probabilistic forecasting and uncertainty quantification
+  - Physics-informed modeling
+  - Spatial and temporal generalization
+topics_note: Topics include, but are not limited to, the areas listed above.
+
+platform: "[Platform name and link]"
+platform_note: The link opens with the call.
+
+guidelines:
+  - title: Paper length
+    text: "[Page limit, and whether references count]"
+  - title: Template
+    text: "[Author kit and link]"
+  - title: Review
+    text: "[Single- or double-blind, anonymity rules]"
+  - title: Proceedings
+    text: "[Archival or non-archival]"
+  - title: Supplementary material
+    text: "[Accepted formats and size limit]"
+  - title: Concurrent submissions
+    text: "[Policy on work under review or published]"
+  - title: Presentation
+    text: "[Oral, poster, attendance requirements]"
+  - title: Time zone
+    text: "[Time zone of all deadlines]"

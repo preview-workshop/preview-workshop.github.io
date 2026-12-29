@@ -1,0 +1,53 @@
+# Organizing Committee, in display order.
+#   photo     file name in assets/img/organizers/2027/, empty for the neutral silhouette
+#   website   full address (https://...), empty to hide the line
+
+- name: "Matteo Tortora"
+  affiliation: "[Affiliation]"
+  photo: ""
+  website: "[Website, optional]"
+
+- name: "[Co-organizer]"
+  affiliation: "[Affiliation]"
+  photo: ""
+  website: "[Website, optional]"
+
+- name: "[Co-organizer]"
+  affiliation: "[Affiliation]"
+  photo: ""
+  website: "[Website, optional]"
+
+- name: "[Co-organizer]"
+  affiliation: "[Affiliation]"
+  photo: ""
+  website: "[Website, optional]"
+
+- name: "[Co-organizer]"
+  affiliation: "[Affiliation]"
+  photo: ""
+  website: "[Website, optional]"
+
+- name: "[Co-organizer]"
+  affiliation: "[Affiliation]"
+  photo: ""
+  website: "[Website, optional]"
+
+- name: "[Co-organizer]"
+  affiliation: "[Affiliation]"
+  photo: ""
+  website: "[Website, optional]"
+
+- name: "[Co-organizer]"
+  affiliation: "[Affiliation]"
+  photo: ""
+  website: "[Website, optional]"
+
+- name: "[Co-organizer]"
+  affiliation: "[Affiliation]"
+  photo: ""
+  website: "[Website, optional]"
+
+- name: "[Co-organizer]"
+  affiliation: "[Affiliation]"
+  photo: ""
+  website: "[Website, optional]"

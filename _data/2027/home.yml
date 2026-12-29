@@ -1,0 +1,24 @@
+# Text that appears only on the homepage.
+lead: Satellite images document how Earth’s surface changes, but predicting its future evolution remains a central challenge for computer vision.
+about: PREVIEW brings together researchers in computer vision, Earth observation, and environmental sciences to advance probabilistic forecasting of future satellite imagery and spatially resolved environmental variables.
+aims:
+  - title: Learning dynamics
+    text: From observations that are sparse in time and drawn from many kinds of sensors.
+  - title: Quantifying uncertainty
+    text: Describing several plausible futures instead of a single best guess.
+  - title: Testing generalization
+    text: Across regions, seasons, sensors, and environmental regimes.
+
+speakers_note: Speakers will be announced here.
+
+call:
+  text: We invite contributions on forecasting how Earth’s surface evolves, from methods in visual forecasting and generative modeling to scientifically grounded applications.
+  image:
+    name: betsiboka-estuary
+    widths: [640, 1000]
+    alt: Satellite image of red sediment braiding through the Betsiboka Estuary, Madagascar
+    caption: "Image: Betsiboka Estuary, Madagascar. Sentinel-2, 6 June 2026."
+
+program:
+  text: Invited talks, contributed papers, and interdisciplinary discussion.
+  note: The schedule will be published once the workshop day is confirmed.

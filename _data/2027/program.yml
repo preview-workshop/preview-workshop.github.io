@@ -1,0 +1,46 @@
+# Schedule. "type" sets the label and color: invited, papers, posters or discussion.
+# Invited talks need only a time and the speaker id: name, affiliation and title come from speakers.yml.
+date: {known: "June 2027,", missing: "[day]"}
+place: {known: "Seattle,", missing: "[venue and room]"}
+hours: {known: "", missing: "[start and end]"}
+
+note: Provisional structure. The order, number, and duration of sessions are to be confirmed.
+
+sessions:
+  - type: invited
+    time: "[Time]"
+    speaker: speaker-1
+  - type: invited
+    time: "[Time]"
+    speaker: speaker-2
+  - type: papers
+    time: "[Time]"
+    title: "[Session title]"
+    papers:
+      - {time: "[Time]", title: "[Paper 1]", authors: "[Authors]"}
+      - {time: "[Time]", title: "[Paper 2]", authors: "[Authors]"}
+      - {time: "[Time]", title: "[Paper 3]", authors: "[Authors]"}
+  - type: invited
+    time: "[Time]"
+    speaker: speaker-3
+  - type: posters
+    time: "[Time]"
+    title: "[Location of the posters]"
+    text: "[List of posters with board numbers]"
+  - type: invited
+    time: "[Time]"
+    speaker: speaker-4
+  - type: papers
+    time: "[Time]"
+    title: "[Session title]"
+    papers:
+      - {time: "[Time]", title: "[Paper 4]", authors: "[Authors]"}
+      - {time: "[Time]", title: "[Paper 5]", authors: "[Authors]"}
+      - {time: "[Time]", title: "[Paper 6]", authors: "[Authors]"}
+  - type: invited
+    time: "[Time]"
+    speaker: speaker-5
+  - type: discussion
+    time: "[Time]"
+    title: "[Topic of the discussion]"
+    text: "[Moderator and participants]"

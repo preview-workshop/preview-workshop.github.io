@@ -1,0 +1,44 @@
+# Invited speakers, in display order. The homepage, the Speakers page and the program all read this file.
+#   id      never repeated; used in links (/speakers/#speaker-1) and in program.yml
+#   photo   file name in assets/img/speakers/2027/, empty for the neutral silhouette
+#   bio and abstract accept Markdown
+
+- id: speaker-1
+  name: "[Speaker 1]"
+  affiliation: "[Affiliation]"
+  photo: ""
+  bio: "[Biography, about 60 words: current position, main research areas, and work related to Earth observation or visual forecasting.]"
+  talk: "[Title of talk 1]"
+  abstract: "[Abstract, about 120 words, added when available: the question the talk addresses, the approach, and what it means for forecasting Earth surface dynamics.]"
+
+- id: speaker-2
+  name: "[Speaker 2]"
+  affiliation: "[Affiliation]"
+  photo: ""
+  bio: "[Biography, about 60 words: current position, main research areas, and work related to Earth observation or visual forecasting.]"
+  talk: "[Title of talk 2]"
+  abstract: "[Abstract, about 120 words, added when available: the question the talk addresses, the approach, and what it means for forecasting Earth surface dynamics.]"
+
+- id: speaker-3
+  name: "[Speaker 3]"
+  affiliation: "[Affiliation]"
+  photo: ""
+  bio: "[Biography, about 60 words: current position, main research areas, and work related to Earth observation or visual forecasting.]"
+  talk: "[Title of talk 3]"
+  abstract: "[Abstract, about 120 words, added when available: the question the talk addresses, the approach, and what it means for forecasting Earth surface dynamics.]"
+
+- id: speaker-4
+  name: "[Speaker 4]"
+  affiliation: "[Affiliation]"
+  photo: ""
+  bio: "[Biography, about 60 words: current position, main research areas, and work related to Earth observation or visual forecasting.]"
+  talk: "[Title of talk 4]"
+  abstract: "[Abstract, about 120 words, added when available: the question the talk addresses, the approach, and what it means for forecasting Earth surface dynamics.]"
+
+- id: speaker-5
+  name: "[Speaker 5]"
+  affiliation: "[Affiliation]"
+  photo: ""
+  bio: "[Biography, about 60 words: current position, main research areas, and work related to Earth observation or visual forecasting.]"
+  talk: "[Title of talk 5]"
+  abstract: "[Abstract, about 120 words, added when available: the question the talk addresses, the approach, and what it means for forecasting Earth surface dynamics.]"

@@ -1,0 +1,43 @@
+# Title, description and header image of each page.
+# image.name + image.widths refer to files in assets/img/headers/<name>-<width>.webp
+home:
+  title: "PREVIEW: Predictive Vision for a Changing Earth"
+  description: Workshop at CVPR 2027 on probabilistic forecasting of future satellite imagery and spatially resolved environmental variables. Seattle, June 2027.
+  image:
+    name: exuma-sound
+    widths: [1000, 1800, 2880]
+    alt: Satellite image of pale turquoise sandbanks curving around the deep blue water of Exuma Sound, Bahamas
+    caption: Sandbanks at the edge of Exuma Sound, Bahamas. Sentinel-2, 16 January 2026.
+call:
+  title: Call for papers
+  description: Scope, topics of interest, important dates and submission guidelines of the PREVIEW workshop at CVPR 2027.
+  image:
+    name: bombetoka-bay
+    widths: [1000, 1800, 2880]
+    alt: Satellite image of dark sea and a green sediment plume meeting the red coast of Bombetoka Bay, Madagascar
+    caption: Bombetoka Bay, Madagascar. Sentinel-2, 6 June 2026.
+speakers:
+  title: Speakers
+  heading: Invited speakers
+  description: Invited speakers and talks of the PREVIEW workshop at CVPR 2027.
+  image:
+    name: lena-delta
+    widths: [1000, 1800, 2880]
+    alt: Satellite image of the Lena River splitting into sandbanks and dark channels, Siberia
+    caption: Lena Delta, Siberia. Sentinel-2, 10 July 2024.
+program:
+  title: Program
+  description: Schedule of the PREVIEW workshop at CVPR 2027, with invited talks, contributed papers, posters and discussion.
+  image:
+    name: prince-william-sound
+    widths: [1000, 1800, 2780]
+    alt: Satellite image of dark fjords, green islands, and snow-covered mountains around Prince William Sound, Alaska
+    caption: Prince William Sound, Alaska. Sentinel-2, 29 July 2026.
+organization:
+  title: Organization
+  description: Organizing committee and technical program committee of the PREVIEW workshop at CVPR 2027.
+  image:
+    name: sandwich-harbour
+    widths: [1000, 1800, 2760]
+    alt: Satellite image of the dark Atlantic Ocean meeting orange dunes at Sandwich Harbour, Namibia
+    caption: Sandwich Harbour, Namibia. Sentinel-2, 2 June 2026.

@@ -1,0 +1,15 @@
+# Facts about this edition, used in the header, footer and several pages.
+name: PREVIEW
+full_name: Predictive Vision for a Changing Earth
+title_lines: ["Predictive Vision", "for a Changing Earth"]   # line break in the homepage title
+event: CVPR 2027
+city: Seattle
+summary: Workshop at CVPR 2027. Seattle, June 2027.
+
+# Leave empty until the address exists: the site then shows "[Contact email]".
+contact_email: ""
+
+# Shown in the footer. Required by the imagery licences; see CREDITS.md before changing it.
+image_credit: >-
+  Contains modified Copernicus Sentinel data (2018 and 2024 to 2026).
+  Landsat images courtesy of the U.S. Geological Survey. Colors balanced for display.
